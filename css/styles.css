@@ -1,0 +1,209 @@
+/* ============================================================
+   Manga & Matcha — homepage styles
+   Palette and components on top of Bootstrap 5.
+   Sections: 1) Variables  2) Base  3) Navbar  4) Hero
+             5) Buttons    6) Covers & book cards
+             7) Pairing strip  8) Footer  9) Responsive tweaks
+   ============================================================ */
+
+/* ---------- 1) Brand variables ---------- */
+:root {
+  --mm-green: #2F5233;      /* deep green — nav, headings          */
+  --mm-matcha: #A8C686;     /* matcha — badges, accents            */
+  --mm-cream: #F7F4EC;      /* cream — page background             */
+  --mm-terracotta: #C96F4A; /* terracotta — primary call to action */
+  --mm-ink: #26221E;        /* near-black text                     */
+  --mm-muted: #6f6a60;      /* secondary text                      */
+  --mm-serif: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- 2) Base ---------- */
+body {
+  background: var(--mm-cream);
+  color: var(--mm-ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Visible keyboard focus everywhere (accessibility) */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--mm-terracotta);
+  outline-offset: 2px;
+}
+
+/* ---------- 3) Navbar ---------- */
+.mm-navbar { background: var(--mm-green); }
+
+.mm-brand {
+  font-family: var(--mm-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+.mm-brand:hover, .mm-brand:focus { color: #fff; }
+.mm-amp { color: var(--mm-matcha); }
+
+.mm-navbar .nav-link { color: #E8EFDF; }
+.mm-navbar .nav-link:hover { color: #fff; }
+.mm-navbar .nav-link.active {
+  color: #fff;
+  border-bottom: 2px solid var(--mm-matcha);
+}
+
+.mm-navbar .navbar-toggler { border-color: rgba(255,255,255,.4); }
+.mm-navbar .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.mm-search .form-control {
+  border-radius: 50rem;          /* pill shape */
+  border: none;
+  min-width: 240px;
+  font-size: .9rem;
+}
+
+.mm-icon-btn {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  text-decoration: none;
+}
+.mm-icon-btn:hover { background: rgba(255,255,255,.28); color: #fff; }
+
+.mm-cart-badge {
+  position: absolute; top: -4px; right: -4px;
+  background: var(--mm-terracotta);
+  color: #fff;
+  font-size: .7rem; font-weight: 700;
+  border-radius: 50rem;
+  padding: 1px 6px;
+}
+
+/* ---------- 4) Hero ---------- */
+.mm-hero { background: linear-gradient(120deg, #EDE7D6, var(--mm-cream)); }
+
+.mm-badge {
+  display: inline-block;
+  background: var(--mm-matcha);
+  color: #26330f;
+  font-size: .75rem; font-weight: 700;
+  border-radius: 50rem;
+  padding: .25rem .75rem;
+}
+
+.mm-display {
+  font-family: var(--mm-serif);
+  color: var(--mm-green);
+  /* Scales smoothly between phone and desktop */
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.12;
+}
+
+.mm-sub { color: var(--mm-muted); max-width: 430px; }
+
+/* ---------- 5) Buttons ---------- */
+.btn-mm-primary {
+  background: var(--mm-terracotta);
+  border: 2px solid var(--mm-terracotta);
+  color: #fff;
+  font-weight: 600;
+  border-radius: .65rem;
+}
+.btn-mm-primary:hover { background: #b25e3c; border-color: #b25e3c; color: #fff; }
+
+.btn-mm-outline {
+  background: #fff;
+  border: 2px solid var(--mm-green);
+  color: var(--mm-green);
+  font-weight: 600;
+  border-radius: .65rem;
+}
+.btn-mm-outline:hover { background: var(--mm-green); color: #fff; }
+
+/* ---------- 6) Covers & book cards ---------- */
+/* A .mm-cov is a styled placeholder for cover art. */
+.mm-cov {
+  aspect-ratio: 3 / 4;
+  border-radius: .65rem;
+  box-shadow: 0 6px 14px rgba(38,34,30,.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .75rem;
+  color: #fff;
+  font-family: var(--mm-serif);
+}
+.mm-vol { font-size: .7rem; opacity: .85; }
+.mm-cov-title { font-size: 1rem; font-weight: 700; line-height: 1.15; }
+
+/* Series colorways */
+.c1 { background: linear-gradient(160deg, #1b2a4a, #4a6fb3); }
+.c2 { background: linear-gradient(160deg, #5a2a3a, #c96f8a); }
+.c3 { background: linear-gradient(160deg, #233c2a, #7aa66a); }
+.c4 { background: linear-gradient(160deg, #4a3a1b, #c9a04a); }
+.c5 { background: linear-gradient(160deg, #3a2a5a, #8a6fc9); }
+.c6 { background: linear-gradient(160deg, #1b4a44, #4ab3a0); }
+
+/* Hero variants */
+.mm-cov-hero { width: 150px; }
+.mm-cov-drop { margin-top: 1.6rem; }   /* staggered middle cover */
+.mm-cov-mini { width: 56px; aspect-ratio: 5 / 7; padding: .4rem; }
+.mm-cov-mini .mm-cov-title { font-size: .55rem; }
+
+/* Whole card is one link */
+.mm-book { text-decoration: none; color: inherit; display: block; }
+.mm-book .mm-cov { transition: transform .15s ease; }
+.mm-book:hover .mm-cov { transform: translateY(-4px); }
+
+.mm-book-name { font-size: .85rem; font-weight: 600; margin-top: .5rem; }
+.mm-book-meta { font-size: .78rem; color: var(--mm-muted); }
+.mm-price { color: var(--mm-green); font-weight: 700; }
+
+.mm-h2 { font-family: var(--mm-serif); color: var(--mm-green); font-size: 1.4rem; }
+.mm-see-all { color: var(--mm-terracotta); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.mm-see-all:hover { text-decoration: underline; color: #b25e3c; }
+
+/* ---------- 7) Staff pick & brew pairing ---------- */
+.mm-pairing {
+  background: var(--mm-green);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+.mm-eyebrow {
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mm-matcha);
+}
+.mm-pairing-title { font-family: var(--mm-serif); font-size: 1.15rem; margin-top: .15rem; }
+.mm-pairing-sub { font-size: .85rem; color: #cfd8c2; }
+
+/* ---------- 8) Footer ---------- */
+.mm-footer {
+  background: var(--mm-ink);
+  color: #b8b2a6;
+  font-size: .8rem;
+  padding: .8rem 0;
+}
+
+/* ---------- 9) Responsive tweaks ---------- */
+/* Bootstrap's grid does most of the work:
+   - covers grid: 2 per row on phones → 6 per row on desktop
+   - navbar collapses under lg
+   - hero covers hidden under md (d-none d-md-flex in the HTML)   */
+
+/* Phones */
+@media (max-width: 575.98px) {
+  .mm-search .form-control { min-width: 100%; }
+  .mm-hero { text-align: left; }
+  .mm-display br { display: none; }      /* let the headline wrap naturally */
+  .btn-lg { font-size: 1rem; }           /* slightly smaller CTAs           */
+  .mm-pairing { text-align: left; }
+}
+
+/* Reduced motion preference: turn off the hover lift */
+@media (prefers-reduced-motion: reduce) {
+  .mm-book .mm-cov { transition: none; }
+  .mm-book:hover .mm-cov { transform: none; }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manga &amp; Matcha</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles (palette, components, responsiveness) -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg mm-navbar" aria-label="Main navigation">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand mm-brand" href="#">Manga <span class="mm-amp">&amp;</span> Matcha</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Shop Manga</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <form class="mm-search me-lg-3 my-2 my-lg-0" role="search">
+          <input class="form-control" type="search" placeholder="Search titles, series, drinks…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="mm-icon-btn" aria-label="Wishlist">♡</a>
+          <a href="#" class="mm-icon-btn position-relative" aria-label="Cart, 3 items">
+            🛒<span class="mm-cart-badge">3</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="mm-hero">
+    <div class="container-fluid px-3 px-lg-4 py-4 py-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="mm-badge">Now brewing: Sakura Cappuccino</span>
+          <h1 class="mm-display mt-3">Where every chapter<br class="d-none d-md-inline"> comes with a cup.</h1>
+          <p class="mm-sub">Browse manga in English and Japanese, order your drink ahead,
+             and pick up both at the counter.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#shelf" class="btn btn-mm-primary btn-lg">Shop New Releases</a>
+            <a href="#" class="btn btn-mm-outline btn-lg">See Café Menu</a>
+          </div>
+        </div>
+
+        <!-- Decorative covers: hidden on phones to keep the hero compact -->
+        <div class="col-lg-6 d-none d-md-flex justify-content-lg-end justify-content-center gap-3" aria-hidden="true">
+          <div class="mm-cov c1 mm-cov-hero"><span class="mm-vol">Vol. 3</span><span class="mm-cov-title">Moonlit Blade</span></div>
+          <div class="mm-cov c3 mm-cov-hero mm-cov-drop"><span class="mm-vol">Vol. 1</span><span class="mm-cov-title">Tea Spirits</span></div>
+          <div class="mm-cov c5 mm-cov-hero"><span class="mm-vol">Vol. 7</span><span class="mm-cov-title">Neon Ronin</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ FRESH OFF THE SHELF ============ -->
+    <section id="shelf" class="container-fluid px-3 px-lg-4 py-4">
+      <div class="d-flex align-items-baseline mb-3">
+        <h2 class="mm-h2 mb-0">Fresh off the shelf</h2>
+        <a href="#" class="mm-see-all ms-auto">See all →</a>
+      </div>
+
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+        <!-- One column per book. The cover is a styled div standing in for cover art. -->
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c1"><span class="mm-vol">Vol. 3</span><span class="mm-cov-title">Moonlit Blade</span></div>
+            <div class="mm-book-name">Moonlit Blade</div>
+            <div class="mm-book-meta">Vol. 3 · <span class="mm-price">$12.99</span></div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c2"><span class="mm-vol">Vol. 2</span><span class="mm-cov-title">Sakura Post Office</span></div>
+            <div class="mm-book-name">Sakura Post Office</div>
+            <div class="mm-book-meta">Vol. 2 · <span class="mm-price">$11.99</span></div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c3"><span class="mm-vol">Vol. 1</span><span class="mm-cov-title">Tea Spirits</span></div>
+            <div class="mm-book-name">Tea Spirits</div>
+            <div class="mm-book-meta">Vol. 1 · <span class="mm-price">$12.99</span></div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c4"><span class="mm-vol">Vol. 5</span><span class="mm-cov-title">Storm &amp; Ink</span></div>
+            <div class="mm-book-name">Storm &amp; Ink</div>
+            <div class="mm-book-meta">Vol. 5 · <span class="mm-price">$13.99</span></div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c5"><span class="mm-vol">Vol. 7</span><span class="mm-cov-title">Neon Ronin</span></div>
+            <div class="mm-book-name">Neon Ronin</div>
+            <div class="mm-book-meta">Vol. 7 · <span class="mm-price">$12.99</span></div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#" class="mm-book">
+            <div class="mm-cov c6"><span class="mm-vol">Vol. 4</span><span class="mm-cov-title">The Library Cat</span></div>
+            <div class="mm-book-name">The Library Cat</div>
+            <div class="mm-book-meta">Vol. 4 · <span class="mm-price">$11.99</span></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============ STAFF PICK & BREW PAIRING ============ -->
+      <div class="mm-pairing d-flex flex-column flex-md-row align-items-md-center gap-3 mt-4">
+        <div class="mm-cov c3 mm-cov-mini" aria-hidden="true"><span class="mm-cov-title">Tea Spirits</span></div>
+        <div class="flex-grow-1">
+          <div class="mm-eyebrow">Staff pick &amp; brew pairing</div>
+          <div class="mm-pairing-title">Tea Spirits Vol. 1 + Iced Yuzu Matcha</div>
+          <div class="mm-pairing-sub">A gentle ghost story that tastes better cold. Bundle for $16.99</div>
+        </div>
+        <a href="#" class="btn btn-mm-primary align-self-start align-self-md-center">Add the pair</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="mm-footer mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap gap-3 gap-lg-4">
+      <span>© 2026 Manga &amp; Matcha</span>
+      <span>123 Sakura St., San Diego</span>
+      <span>Open daily 8am–10pm</span>
+      <span class="ms-lg-auto">Instagram · Discord</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
