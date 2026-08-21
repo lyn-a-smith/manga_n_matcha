@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book details — Manga &amp; Matcha</title>
+
+  <!-- Bootstrap 5 (vendored locally so the site works offline) -->
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles (palette, components, responsiveness) -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg mm-navbar" aria-label="Main navigation">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand mm-brand" href="index.html">Manga <span class="mm-amp">&amp;</span> Matcha</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="catalog.html">Shop Manga</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pairing">Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <form class="mm-search me-lg-3 my-2 my-lg-0" role="search">
+          <input class="form-control" type="search" placeholder="Search titles, series, drinks…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="mm-icon-btn" aria-label="Wishlist">♡</a>
+          <a href="cart.html" class="mm-icon-btn position-relative" data-cart-link aria-label="Cart">
+            🛒<span class="mm-cart-badge d-none" data-cart-badge>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container-fluid px-3 px-lg-4 py-4">
+      <nav aria-label="Breadcrumb" class="mm-breadcrumb mb-3">
+        <a href="catalog.html">← Back to Shop Manga</a>
+      </nav>
+
+      <!-- ============ BOOK DETAILS (US2) ============ -->
+      <div id="bookDetails" class="row g-4 d-none">
+        <div class="col-12 col-md-5 col-lg-4">
+          <div id="bookCover" class="mm-cov mm-cov-detail mx-auto">
+            <span class="mm-vol" id="coverVol"></span>
+            <span class="mm-cov-title" id="coverTitle"></span>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-8">
+          <h1 class="mm-detail-title mb-1" id="bookTitle"></h1>
+          <p class="mm-detail-author mb-2">by <span id="bookAuthor"></span></p>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="mm-genre-chip" id="bookGenre"></span>
+            <span class="mm-genre-chip" id="bookLanguage"></span>
+            <span class="mm-genre-chip" id="bookVolume"></span>
+          </div>
+
+          <p class="mm-detail-desc" id="bookDescription"></p>
+
+          <!-- Format selector: switching updates price + stock badge (US2 AC) -->
+          <fieldset class="mb-3">
+            <legend class="mm-filter-label">Format</legend>
+            <div class="mm-format-group" id="formatGroup" role="radiogroup" aria-label="Choose format">
+              <!-- format pills injected by js/book.js -->
+            </div>
+          </fieldset>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <span class="mm-detail-price" id="bookPrice" aria-live="polite"></span>
+            <span id="stockBadge" class="mm-stock" aria-live="polite"></span>
+          </div>
+          <p class="mm-pickup-note" id="pickupNote"></p>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+            <label class="mm-filter-label mb-0" for="qtyInput">Qty</label>
+            <input type="number" class="form-control mm-qty-input" id="qtyInput" value="1" min="1" max="10" inputmode="numeric">
+            <button type="button" class="btn btn-mm-primary btn-lg" id="addToCart">Add to cart</button>
+            <a href="cart.html" class="btn btn-mm-outline btn-lg">View cart</a>
+          </div>
+          <div class="invalid-feedback d-block d-none" id="qtyError">Quantity must be between 1 and 10.</div>
+        </div>
+
+        <!-- More from this series -->
+        <div class="col-12 mt-2" id="moreWrap">
+          <h2 class="mm-h2 mb-3">More from this series</h2>
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3" id="moreFromSeries"></div>
+        </div>
+      </div>
+
+      <!-- Friendly error if the id in the URL doesn't exist -->
+      <div id="notFound" class="mm-empty text-center py-5 d-none">
+        <div class="mm-empty-art" aria-hidden="true">🔎</div>
+        <h1 class="mm-h2 mt-3">We couldn't find that book</h1>
+        <p class="mm-sub mx-auto">It may have been removed from the catalog, or the link is incomplete.</p>
+        <a href="catalog.html" class="btn btn-mm-primary">Browse the catalog</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="mm-footer mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap gap-3 gap-lg-4">
+      <span>© 2026 Manga &amp; Matcha</span>
+      <span>123 Sakura St., San Diego</span>
+      <span>Open daily 8am–10pm</span>
+      <span class="ms-lg-auto">Instagram · Discord</span>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

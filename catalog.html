@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Manga — Manga &amp; Matcha</title>
+
+  <!-- Bootstrap 5 (vendored locally so the site works offline) -->
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles (palette, components, responsiveness) -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg mm-navbar" aria-label="Main navigation">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand mm-brand" href="index.html">Manga <span class="mm-amp">&amp;</span> Matcha</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalog.html">Shop Manga</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pairing">Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <form class="mm-search me-lg-3 my-2 my-lg-0" role="search">
+          <input class="form-control" type="search" placeholder="Search titles, series, drinks…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="mm-icon-btn" aria-label="Wishlist">♡</a>
+          <a href="cart.html" class="mm-icon-btn position-relative" data-cart-link aria-label="Cart">
+            🛒<span class="mm-cart-badge d-none" data-cart-badge>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container-fluid px-3 px-lg-4 py-4">
+      <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
+        <h1 class="mm-h2 mb-0">Shop Manga</h1>
+        <span class="mm-result-count ms-auto" id="resultCount" aria-live="polite"></span>
+      </div>
+
+      <!-- ============ FILTER BAR (US1) ============ -->
+      <form class="mm-filterbar row g-2 align-items-end mb-4" id="filterForm" aria-label="Catalog filters">
+        <div class="col-6 col-md-3 col-lg-2">
+          <label class="form-label mm-filter-label" for="genreFilter">Genre</label>
+          <select class="form-select" id="genreFilter">
+            <option value="">All genres</option>
+            <!-- options injected from data.js -->
+          </select>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <label class="form-label mm-filter-label" for="languageFilter">Language</label>
+          <select class="form-select" id="languageFilter">
+            <option value="">All languages</option>
+            <!-- options injected from data.js -->
+          </select>
+        </div>
+        <div class="col-12 col-md-auto">
+          <button type="button" class="btn btn-mm-outline btn-sm mm-clear-btn" id="clearFilters">Clear filters</button>
+        </div>
+      </form>
+
+      <!-- ============ RESULTS, GROUPED BY SERIES (US1) ============ -->
+      <div id="catalogResults">
+        <!-- series groups injected by js/catalog.js -->
+      </div>
+
+      <!-- Friendly empty state (US1 acceptance criteria) -->
+      <div id="emptyState" class="mm-empty text-center py-5 d-none">
+        <div class="mm-empty-art" aria-hidden="true">🍵📚</div>
+        <h2 class="mm-h2 mt-3">No matches on the shelf… yet!</h2>
+        <p class="mm-sub mx-auto">We couldn't find any titles for that genre and language combination.
+           Try clearing the filters to browse the whole collection.</p>
+        <button type="button" class="btn btn-mm-primary" id="emptyClear">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="mm-footer mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap gap-3 gap-lg-4">
+      <span>© 2026 Manga &amp; Matcha</span>
+      <span>123 Sakura St., San Diego</span>
+      <span>Open daily 8am–10pm</span>
+      <span class="ms-lg-auto">Instagram · Discord</span>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Manga &amp; Matcha</title>
+
+  <!-- Bootstrap 5 (vendored locally so the site works offline) -->
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles (palette, components, responsiveness) -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg mm-navbar" aria-label="Main navigation">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand mm-brand" href="index.html">Manga <span class="mm-amp">&amp;</span> Matcha</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Shop Manga</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pairing">Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <form class="mm-search me-lg-3 my-2 my-lg-0" role="search">
+          <input class="form-control" type="search" placeholder="Search titles, series, drinks…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="mm-icon-btn" aria-label="Wishlist">♡</a>
+          <a href="cart.html" class="mm-icon-btn position-relative" data-cart-link aria-label="Cart">
+            🛒<span class="mm-cart-badge d-none" data-cart-badge>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container-fluid px-3 px-lg-4 py-4">
+      <nav aria-label="Breadcrumb" class="mm-breadcrumb mb-3">
+        <a href="cart.html">← Back to cart</a>
+      </nav>
+      <h1 class="mm-h2 mb-1">Checkout</h1>
+      <p class="mm-testmode mb-4">🧪 Test mode — no real payment is processed. Try card 4242 4242 4242 4242.</p>
+
+      <form class="row g-4" id="checkoutForm" novalidate>
+        <div class="col-12 col-lg-7">
+
+          <!-- ============ 1) CONTACT ============ -->
+          <section class="mm-panel mb-4" aria-labelledby="contactHeading">
+            <h2 class="mm-panel-title" id="contactHeading"><span class="mm-step">1</span> Contact</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="fullName">Full name</label>
+                <input type="text" class="form-control" id="fullName" autocomplete="name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="email">Email (for your receipt)</label>
+                <input type="email" class="form-control" id="email" autocomplete="email"
+                       placeholder="you@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email address, like maya@example.com.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 2) FULFILLMENT (US3: pickup or shipping) ============ -->
+          <section class="mm-panel mb-4" aria-labelledby="fulfillHeading">
+            <h2 class="mm-panel-title" id="fulfillHeading"><span class="mm-step">2</span> How do you want it?</h2>
+
+            <div class="mm-fulfill-option" id="pickupOption">
+              <label class="d-flex gap-2 align-items-start">
+                <input type="radio" name="fulfillment" value="pickup" id="fulfillPickup" checked>
+                <span>
+                  <span class="mm-fulfill-name">Free in-store pickup <span class="mm-free-tag">FREE</span></span><br>
+                  <span class="mm-fulfill-sub">Ready today at 123 Sakura St. — we'll brew your drink when you arrive.</span>
+                </span>
+              </label>
+              <div class="mt-2 ms-4" id="pickupTimeWrap">
+                <label class="form-label" for="pickupTime">Pickup time (today)</label>
+                <select class="form-select mm-pickup-select" id="pickupTime" required>
+                  <option value="">Choose a time…</option>
+                  <!-- options injected by js/checkout.js -->
+                </select>
+                <div class="invalid-feedback">Please choose a pickup time.</div>
+              </div>
+            </div>
+
+            <div class="mm-fulfill-option mt-3">
+              <label class="d-flex gap-2 align-items-start">
+                <input type="radio" name="fulfillment" value="shipping" id="fulfillShipping">
+                <span>
+                  <span class="mm-fulfill-name">Ship it to me <span class="mm-ship-tag">$4.99</span></span><br>
+                  <span class="mm-fulfill-sub">USPS Media Mail, 3–5 business days. Drinks can't be shipped — they stay fresh at the counter!</span>
+                </span>
+              </label>
+              <div class="row g-3 mt-1 ms-3 d-none" id="addressFields">
+                <div class="col-12">
+                  <label class="form-label" for="addrStreet">Street address</label>
+                  <input type="text" class="form-control" id="addrStreet" autocomplete="street-address">
+                  <div class="invalid-feedback">Please enter a street address.</div>
+                </div>
+                <div class="col-12 col-md-5">
+                  <label class="form-label" for="addrCity">City</label>
+                  <input type="text" class="form-control" id="addrCity" autocomplete="address-level2">
+                  <div class="invalid-feedback">Please enter a city.</div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label" for="addrState">State</label>
+                  <input type="text" class="form-control" id="addrState" maxlength="2" placeholder="CA" autocomplete="address-level1">
+                  <div class="invalid-feedback">2-letter state.</div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="form-label" for="addrZip">ZIP</label>
+                  <input type="text" class="form-control" id="addrZip" inputmode="numeric" placeholder="92101" autocomplete="postal-code">
+                  <div class="invalid-feedback">5-digit ZIP code.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 3) PAYMENT (test mode) ============ -->
+          <section class="mm-panel mb-4" aria-labelledby="payHeading">
+            <h2 class="mm-panel-title" id="payHeading"><span class="mm-step">3</span> Payment <span class="mm-test-chip">TEST MODE</span></h2>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="cardName">Name on card</label>
+                <input type="text" class="form-control" id="cardName" autocomplete="cc-name" required>
+                <div class="invalid-feedback">Please enter the name on the card.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="cardNumber">Card number</label>
+                <input type="text" class="form-control" id="cardNumber" inputmode="numeric"
+                       placeholder="4242 4242 4242 4242" autocomplete="cc-number" required>
+                <div class="invalid-feedback">Card number must be 16 digits.</div>
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label" for="cardExpiry">Expiry (MM/YY)</label>
+                <input type="text" class="form-control" id="cardExpiry" inputmode="numeric"
+                       placeholder="12/28" autocomplete="cc-exp" required>
+                <div class="invalid-feedback">Use MM/YY, a date in the future.</div>
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label" for="cardCvv">CVV</label>
+                <input type="password" class="form-control" id="cardCvv" inputmode="numeric"
+                       placeholder="123" maxlength="4" autocomplete="cc-csc" required>
+                <div class="invalid-feedback">3 or 4 digits.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ LIVE ORDER SUMMARY ============ -->
+        <div class="col-12 col-lg-5">
+          <div class="mm-summary" aria-label="Order summary">
+            <h2 class="mm-summary-title">Your order</h2>
+            <div id="summaryLines"><!-- injected --></div>
+            <dl class="mm-summary-rows mt-3">
+              <div class="d-flex justify-content-between">
+                <dt>Subtotal</dt>
+                <dd id="sumSubtotal">$0.00</dd>
+              </div>
+              <div class="d-flex justify-content-between">
+                <dt>Shipping</dt>
+                <dd id="sumShipping" aria-live="polite">FREE</dd>
+              </div>
+              <div class="d-flex justify-content-between mm-summary-total">
+                <dt>Total</dt>
+                <dd id="sumTotal" aria-live="polite">$0.00</dd>
+              </div>
+            </dl>
+            <button type="submit" class="btn btn-mm-primary btn-lg w-100" id="payBtn">Pay now</button>
+            <p class="mm-summary-muted mt-2 mb-0">🧪 Test mode: nothing is charged. You'll get an order number and a simulated email receipt.</p>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="mm-footer mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap gap-3 gap-lg-4">
+      <span>© 2026 Manga &amp; Matcha</span>
+      <span>123 Sakura St., San Diego</span>
+      <span>Open daily 8am–10pm</span>
+      <span class="ms-lg-auto">Instagram · Discord</span>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

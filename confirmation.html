@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — Manga &amp; Matcha</title>
+
+  <!-- Bootstrap 5 (vendored locally so the site works offline) -->
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom styles (palette, components, responsiveness) -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-lg mm-navbar" aria-label="Main navigation">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand mm-brand" href="index.html">Manga <span class="mm-amp">&amp;</span> Matcha</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Shop Manga</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pairing">Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+
+        <form class="mm-search me-lg-3 my-2 my-lg-0" role="search">
+          <input class="form-control" type="search" placeholder="Search titles, series, drinks…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="mm-icon-btn" aria-label="Wishlist">♡</a>
+          <a href="cart.html" class="mm-icon-btn position-relative" data-cart-link aria-label="Cart">
+            🛒<span class="mm-cart-badge d-none" data-cart-badge>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="container-fluid px-3 px-lg-4 py-4">
+
+      <!-- ============ CONFIRMATION (US3) ============ -->
+      <div id="confirmation" class="d-none">
+        <div class="text-center mb-4">
+          <div class="mm-confirm-check" aria-hidden="true">✓</div>
+          <h1 class="mm-h2 mt-3 mb-1">Thanks, <span id="confirmName"></span> — your order is in!</h1>
+          <p class="mm-sub mx-auto mb-2">Order number</p>
+          <div class="mm-order-number" id="orderNumber"></div>
+          <p class="mm-pickup-line mt-2 mb-0" id="fulfillmentLine"></p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <div class="mm-panel h-100">
+              <h2 class="mm-panel-title">Order summary</h2>
+              <div id="confirmLines"><!-- injected --></div>
+              <dl class="mm-summary-rows mt-3">
+                <div class="d-flex justify-content-between">
+                  <dt>Subtotal</dt><dd id="confSubtotal"></dd>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <dt>Shipping</dt><dd id="confShipping"></dd>
+                </div>
+                <div class="d-flex justify-content-between mm-summary-total">
+                  <dt>Total paid (test mode)</dt><dd id="confTotal"></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Simulated email receipt (US3 AC: "…on screen and by email") -->
+          <div class="col-12 col-lg-6">
+            <div class="mm-email-card h-100">
+              <div class="mm-email-head">
+                <div class="mm-email-row"><span class="mm-email-label">From:</span> orders@mangaandmatcha.shop</div>
+                <div class="mm-email-row"><span class="mm-email-label">To:</span> <span id="emailTo"></span></div>
+                <div class="mm-email-row"><span class="mm-email-label">Subject:</span> Your Manga &amp; Matcha order <span id="emailSubjectNo"></span></div>
+              </div>
+              <div class="mm-email-body">
+                <p>Hi <span id="emailName"></span>,</p>
+                <p id="emailBodyLine"></p>
+                <p id="emailItems" class="mm-email-items"></p>
+                <p>Total: <strong id="emailTotal"></strong></p>
+                <p>See you between the shelves,<br>— the Manga &amp; Matcha team 🍵</p>
+              </div>
+              <div class="mm-email-note">Demo note: email sending is simulated in test mode — this is the receipt that would be sent.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 d-flex flex-wrap justify-content-center gap-2">
+          <a href="catalog.html" class="btn btn-mm-primary btn-lg">Keep shopping</a>
+          <a href="index.html" class="btn btn-mm-outline btn-lg">Back to home</a>
+        </div>
+      </div>
+
+      <!-- No recent order -->
+      <div id="noOrder" class="mm-empty text-center py-5 d-none">
+        <div class="mm-empty-art" aria-hidden="true">🧾</div>
+        <h1 class="mm-h2 mt-3">No recent order found</h1>
+        <p class="mm-sub mx-auto">Looks like you haven't checked out yet in this browser.</p>
+        <a href="catalog.html" class="btn btn-mm-primary">Shop Manga</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="mm-footer mt-4">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap gap-3 gap-lg-4">
+      <span>© 2026 Manga &amp; Matcha</span>
+      <span>123 Sakura St., San Diego</span>
+      <span>Open daily 8am–10pm</span>
+      <span class="ms-lg-auto">Instagram · Discord</span>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>
